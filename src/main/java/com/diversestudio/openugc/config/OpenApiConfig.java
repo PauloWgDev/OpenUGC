@@ -45,7 +45,7 @@ public class OpenApiConfig {
     public static final String TAG_STATS = "Stats";
     public static final String TAG_ADMIN = "Admin";
 
-    /** Groups in the order Swagger UI shows them, with their descriptions. */
+    /** Groups in the order Swagger UI shows them & their descriptions. */
     @Bean
     public OpenApiCustomizer tagOrder() {
         return openApi -> openApi.setTags(List.of(
