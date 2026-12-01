@@ -1,6 +1,8 @@
 package com.diversestudio.openugc.controller;
 
 import com.diversestudio.openugc.config.ApiPaths;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Encoding;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 
@@ -178,7 +180,9 @@ public class ContentController {
      * <ul>
      *     <li><strong>content</strong>: JSON payload mapping to {@link ContentCreationDTO}
      *         (name, description, version, tags). The {@code data} and {@code thumbnail} fields
-     *         are ignored, because the server sets them after uploading the files.</li>
+     *         are ignored, because the server sets them after uploading the files. The part may be
+     *         sent as {@code application/json} or without a Content-Type (as {@code curl -F} and
+     *         browser {@code FormData} do); both are parsed as JSON.</li>
      *     <li><strong>file</strong>: The main file to be uploaded (any type, must not be empty).</li>
      *     <li><strong>thumbnail</strong> (optional): A PNG, JPEG or WebP image, checked by content.</li>
      * </ul>
@@ -204,6 +208,8 @@ public class ContentController {
      * @throws Exception if file upload or content creation fails
      */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
+            encoding = @Encoding(name = "content", contentType = MediaType.APPLICATION_JSON_VALUE)))
     public ResponseEntity<ContentDTO> uploadContent(
             @Valid @RequestPart("content") ContentCreationDTO contentCreationDTO,
             @RequestPart("file") MultipartFile file,
