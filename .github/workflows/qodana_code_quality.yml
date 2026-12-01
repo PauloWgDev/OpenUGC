@@ -9,9 +9,7 @@ on:
   pull_request:
   push:
     branches:
-      - dev
-      - master
-      - chore/test-ci-harness
+      - main
 
 jobs:
   qodana:
