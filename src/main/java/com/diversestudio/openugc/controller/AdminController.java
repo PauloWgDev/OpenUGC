@@ -1,6 +1,8 @@
 package com.diversestudio.openugc.controller;
 
 import com.diversestudio.openugc.config.ApiPaths;
+import com.diversestudio.openugc.config.OpenApiConfig;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 import com.diversestudio.openugc.dto.CreateUserRequestDTO;
@@ -11,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@Tag(name = OpenApiConfig.TAG_ADMIN)
 @RequestMapping(ApiPaths.V1 + "/admin")
 public class AdminController {
     private  final UserService userService;

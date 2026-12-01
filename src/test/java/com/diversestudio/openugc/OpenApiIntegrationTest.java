@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.contains;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -36,5 +37,20 @@ class OpenApiIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.paths['/api/v1/auth/register'].post.security").isEmpty())
                 .andExpect(jsonPath("$.paths['/api/v1/auth/guest'].post.security").isEmpty())
                 .andExpect(jsonPath("$.paths['/api/v1/content/thumbnail/{id}'].get.security").isEmpty());
+    }
+
+    @Test
+    void apiDocs_listTagsInSwaggerUiOrder() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tags[*].name").value(contains(
+                        "Authorization", "Content", "User", "Rating", "Stats", "Admin")))
+                // Every operation lands in one of those groups (no leftover "xxx-controller").
+                .andExpect(jsonPath("$.paths['/api/v1/auth/login'].post.tags[0]").value("Authorization"))
+                .andExpect(jsonPath("$.paths['/api/v1/content'].get.tags[0]").value("Content"))
+                .andExpect(jsonPath("$.paths['/api/v1/users'].get.tags[0]").value("User"))
+                .andExpect(jsonPath("$.paths['/api/v1/rating/{id}'].get.tags[0]").value("Rating"))
+                .andExpect(jsonPath("$.paths['/api/v1/stats/{id}'].get.tags[0]").value("Stats"))
+                .andExpect(jsonPath("$.paths['/api/v1/admin/users'].post.tags[0]").value("Admin"));
     }
 }

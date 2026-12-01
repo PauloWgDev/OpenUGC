@@ -1,6 +1,8 @@
 package com.diversestudio.openugc.controller;
 
 import com.diversestudio.openugc.config.ApiPaths;
+import com.diversestudio.openugc.config.OpenApiConfig;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 
@@ -18,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@Tag(name = OpenApiConfig.TAG_AUTH)
 @RequestMapping(ApiPaths.V1 + "/auth")
 @SecurityRequirements // Public: no token needed (shown without a lock in Swagger UI)
 public class AuthController {
