@@ -1,6 +1,8 @@
 package com.diversestudio.openugc.controller;
 
 import com.diversestudio.openugc.config.ApiPaths;
+import com.diversestudio.openugc.config.OpenApiConfig;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 import com.diversestudio.openugc.dto.ChangePasswordDTO;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 
 @RestController
+@Tag(name = OpenApiConfig.TAG_USER)
 @RequestMapping(ApiPaths.V1 + "/users")
 public class UserController {
 

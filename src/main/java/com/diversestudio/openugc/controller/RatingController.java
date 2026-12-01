@@ -1,6 +1,8 @@
 package com.diversestudio.openugc.controller;
 
 import com.diversestudio.openugc.config.ApiPaths;
+import com.diversestudio.openugc.config.OpenApiConfig;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.diversestudio.openugc.dto.RatingRequestDTO;
 import jakarta.validation.Valid;
 import com.diversestudio.openugc.entity.Rating;
@@ -15,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
+@Tag(name = OpenApiConfig.TAG_RATING)
 @RequestMapping(ApiPaths.V1 + "/rating")
 public class RatingController
 {

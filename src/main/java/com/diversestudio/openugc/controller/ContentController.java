@@ -1,6 +1,8 @@
 package com.diversestudio.openugc.controller;
 
 import com.diversestudio.openugc.config.ApiPaths;
+import com.diversestudio.openugc.config.OpenApiConfig;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Encoding;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
@@ -41,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @RestController
+@Tag(name = OpenApiConfig.TAG_CONTENT)
 @RequestMapping(ApiPaths.V1 + "/content")
 public class ContentController {
     private final ContentService contentService;
