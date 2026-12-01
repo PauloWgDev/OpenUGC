@@ -32,7 +32,7 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Check tag matches pom version and is on master
+      - name: Check tag matches pom version and is on main
         id: version
         run: |
           chmod +x ./mvnw
@@ -45,8 +45,8 @@ jobs:
           case "${POM_VERSION}" in
             *-SNAPSHOT) echo "::error::Refusing to release a SNAPSHOT version"; exit 1 ;;
           esac
-          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/master; then
-            echo "::error::Tag ${TAG} points to a commit that is not on master"
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "::error::Tag ${TAG} points to a commit that is not on main"
             exit 1
           fi
           # A version with a suffix (0.1.0-rc.1) is a prerelease; plain versions are normal releases
