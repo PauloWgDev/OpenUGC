@@ -5,17 +5,14 @@ on:
   push:
     tags: [ 'v*' ]
 
-# One release at a time; never cancel one halfway through
+# One release at a time, never cancel one halfway through
 concurrency:
   group: release
   cancel-in-progress: false
 
 permissions:
-  contents: write   # create the GitHub release and upload the jar
-  packages: write   # push the image to ghcr.io
-
-env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/openugc
+  contents: write
+  packages: write
 
 jobs:
   release:
@@ -51,6 +48,7 @@ jobs:
           fi
           # A version with a suffix (0.1.0-rc.1) is a prerelease; plain versions are normal releases
           if [[ "${POM_VERSION}" == *-* ]]; then PRERELEASE=true; else PRERELEASE=false; fi
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/openugc" >> "$GITHUB_ENV"
           echo "version=${POM_VERSION}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
 
