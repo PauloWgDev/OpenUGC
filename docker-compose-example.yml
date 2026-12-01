@@ -25,8 +25,9 @@ services:
       GOOGLE_APPLICATION_CREDENTIALS: /credentials/google.json
 
     volumes:
-      - ./storage:/storage
-      - ./credentials/google.json:/credentials/google.json:ro
+      # :Z / :z needed for SELinux (Fedora); other hosts will just ignore them
+      - ./storage:/storage:Z
+      - ./credentials/google.json:/credentials/google.json:ro,z
 
     depends_on:
       postgres:
