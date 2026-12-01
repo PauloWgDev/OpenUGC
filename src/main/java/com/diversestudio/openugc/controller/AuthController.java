@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @Tag(name = OpenApiConfig.TAG_AUTH)
 @RequestMapping(ApiPaths.V1 + "/auth")
-@SecurityRequirements // Public: no token needed (shown without a lock in Swagger UI)
+@SecurityRequirements // Public: no token needed
 public class AuthController {
     private final AuthService authService;
     private final RateLimiterService rateLimiterService;
