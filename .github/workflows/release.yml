@@ -1,6 +1,6 @@
 name: Release
 
-# Runs when a version tag is pushed, e.g.  git tag -a v0.0.1 -m "OpenUGC 0.0.1" && git push origin v0.0.1
+# Runs when a version tag is pushed, e.g.  git tag -a v1.0.0 -m "OpenUGC 1.0.0" && git push origin v1.0.0
 on:
   push:
     tags: [ 'v*' ]

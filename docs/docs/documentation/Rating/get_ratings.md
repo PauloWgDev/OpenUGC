@@ -76,7 +76,7 @@ Ratings with the same value come in the same order on every request, so pages ne
 }
 ```
 
-`createdAt` is when the user first rated the content, and `updatedAt` is when they last changed it. They're the same until the user rates again. Ratings saved by a server older than 0.0.1 have `null` dates, and come last when sorting by a date.
+`createdAt` is when the user first rated the content, and `updatedAt` is when they last changed it. They're the same until the user rates again.
 
 Each rating has the `userId` of the user who wrote it, not the username. To show the username, get it with [Get User by ID](../User/get_user_single.md).
 
