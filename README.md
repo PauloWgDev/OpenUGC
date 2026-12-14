@@ -150,7 +150,7 @@ All settings are read from environment variables.
 
 **Other defaults**
 
-- Uploads are limited to **1 MB per request** (`spring.servlet.multipart.max-*` in `application.properties`). Raise it if your content is larger.
+- Uploads are limited to **1 MB per request** (`spring.servlet.multipart.max-*` in `application.properties`). Raise it in your `docker-compose.yml` if your content is larger.
 - Security and SQL debug logging are **off** by default. To turn them on while developing, set `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY=DEBUG` and/or `SPRING_JPA_SHOW_SQL=true`.
 - **Running behind a reverse proxy** (nginx, Render, etc): the client IP used for rate limits and download records comes from `X-Forwarded-For`, but only when the request arrives from a trusted proxy. If your proxy connects from a public IP, set `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES`.
 - The schema is managed by Hibernate (`ddl-auto=update`), so tables are created on first start.

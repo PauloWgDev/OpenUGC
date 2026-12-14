@@ -1,8 +1,8 @@
 services:
   open-ugc:
-    build: .
+    image: paulowgdev/openugc:latest
+    # build: .                         # contributors: uncomment to build from source instead of pulling
     container_name: open-ugc
-
     ports:
       - "8080:8080"
 
@@ -13,16 +13,15 @@ services:
       DATABASE_USERNAME: username     # change this
       DATABASE_PASSWORD: password     # change this
 
-      # Required. The app won't start until you replace this with your own secret
-      JWT_SECRET: CHANGE_ME
+      JWT_SECRET: CHANGE_ME       # Required. The app won't start until you replace this with your own secret
 
       STORAGE_TYPE: local
-
       STORAGE_LOCATION: /storage
-
       CLOUD_BUCKET: your-bucket
-
       GOOGLE_APPLICATION_CREDENTIALS: /credentials/google.json
+
+      MAX_FILE_SIZE: 1mb
+      MAX_REQUEST_SIZE: 1mb
 
     volumes:
       # :Z / :z needed for SELinux (Fedora); other hosts will just ignore them
@@ -44,7 +43,7 @@ services:
       POSTGRES_PASSWORD: password # change this
 
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
