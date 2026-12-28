@@ -31,9 +31,9 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-  # master: build + push to gh-pages via docusaurus deploy
+  # main: build + push to gh-pages via docusaurus deploy
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write # needed to push to gh-pages

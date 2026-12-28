@@ -54,10 +54,10 @@ Then open `docker-compose.yml` and change these values:
 ## 4. Start It
 
 ```bash
-docker compose up --build
+docker compose up -d
 ```
 
-The first build takes a few minutes. 
+The first start downloads the images from Docker Hub. To build from source instead, uncomment `build: .` in your compose file and run `docker compose up -d --build`.
 
 When it's done, the API is available at `http://localhost:8080`, and uploaded files are saved in the `./storage` folder.
 
@@ -77,11 +77,11 @@ To test the main flow (register, log in and list content), follow the [Testing t
 
 | Command | What it does |
 |---------|--------------|
-| `docker compose up -d --build` | Starts everything in the background |
+| `docker compose up -d` | Starts everything in the background |
 | `docker compose logs -f open-ugc` | Shows the API logs |
 | `docker compose down` | Stops everything. The data is kept |
 | `docker compose down -v` | Stops everything and **deletes the database data** |
 
-After changing the code or pulling a new version, run `docker compose up --build` again to rebuild the API.
+To update to a newer version, run `docker compose pull` and then `docker compose up -d`. If you build from source, run `docker compose up -d --build` after changing the code.
 
 For every setting you can add to the `environment` section, see the [Configuration](../configuration.md) page.

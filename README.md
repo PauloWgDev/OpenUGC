@@ -86,8 +86,10 @@ Open `docker-compose.yml` and check these before starting:
 Then:
 
 ```bash
-docker compose up --build
+docker compose up -d
 ```
+
+This pulls the published image from Docker Hub. To build from source instead, uncomment `build: .` in your compose file and run `docker compose up -d --build`.
 
 The API is now on `http://localhost:8080` and uploaded files are kept in `./storage`.
 
@@ -128,29 +130,30 @@ Interactive API docs are available at **`http://localhost:8080/swagger-ui.html`*
 
 All settings are read from environment variables.
 
-| Variable                         | Required        | Description                                                              |
-|----------------------------------|-----------------|--------------------------------------------------------------------------|
-| `DATABASE_PROFILE`               | yes             | Database profile. Currently only `postgres` is supported.                |
-| `DATABASE_URL`                   | yes             | JDBC URL, e.g. `jdbc:postgresql://localhost:5432/openugc`                |
-| `DATABASE_USERNAME`              | yes             | Database user                                                            |
-| `DATABASE_PASSWORD`              | yes             | Database password                                                        |
-| `JWT_SECRET`                     | yes             | Secret used to sign tokens. At least 32 bytes                            |
-| `STORAGE_TYPE`                   | yes             | `local` or `cloud`                                                       |
-| `STORAGE_LOCATION`               | local storage   | Directory where uploaded files are written                               |
-| `STORAGE_BASEURL`                | no              | Only for data uploaded before storage keys existed (rows with full URLs) |
-| `CLOUD_BUCKET`                   | cloud storage   | Google Cloud Storage bucket name                                         |
-| `CLOUD_BASEURL`                  | no              | Same as `STORAGE_BASEURL`, for cloud storage                             |
-| `GOOGLE_APPLICATION_CREDENTIALS` | cloud storage   | Path to the service-account JSON key                                     |
-| `PORT`                           | no              | HTTP port (default `8080`)                                               |
-| `GUEST_ENABLED`                  | no              | Allow `POST /api/v1/auth/guest` (default `true`)                            |
-| `GUEST_CANPOST`                  | no              | Allow guests to upload content (default `false`)                         |
-| `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES` | no    | Regex of reverse-proxy IPs allowed to set `X-Forwarded-For`              |
-| `CORS_ALLOWED_ORIGINS`           | no              | Browser origins allowed to call the API, comma-separated (default `*`). Empty turns CORS off |
-| `MAX_PAGE_SIZE`                  | no              | Largest `size` for the paginated lists (default `100`); bigger values return `400` |
-
+| Variable                                  | Required        | Description                                                                                           |
+|-------------------------------------------|-----------------|-------------------------------------------------------------------------------------------------------|
+| `DATABASE_PROFILE`                        | yes             | Database profile. Currently only `postgres` is supported.                                             |
+| `DATABASE_URL`                            | yes             | JDBC URL, e.g. `jdbc:postgresql://localhost:5432/openugc`                                             |
+| `DATABASE_USERNAME`                       | yes             | Database user                                                                                         |
+| `DATABASE_PASSWORD`                       | yes             | Database password                                                                                     |
+| `JWT_SECRET`                              | yes             | Secret used to sign tokens. At least 32 bytes                                                         |
+| `STORAGE_TYPE`                            | yes             | `local` or `cloud`                                                                                    |
+| `STORAGE_LOCATION`                        | local storage   | Directory where uploaded files are written                                                            |
+| `STORAGE_BASEURL`                         | no              | Only for data uploaded before storage keys existed (rows with full URLs)                              |
+| `CLOUD_BUCKET`                            | cloud storage   | Google Cloud Storage bucket name                                                                      |
+| `CLOUD_BASEURL`                           | no              | Same as `STORAGE_BASEURL`, for cloud storage                                                          |
+| `GOOGLE_APPLICATION_CREDENTIALS`          | cloud storage   | Path to the service-account JSON key                                                                  |
+| `PORT`                                    | no              | HTTP port (default `8080`)                                                                            |
+| `GUEST_ENABLED`                           | no              | Allow `POST /api/v1/auth/guest` (default `true`)                                                      |
+| `GUEST_CANPOST`                           | no              | Allow guests to upload content (default `false`)                                                      |
+| `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES` | no    | Regex of reverse-proxy IPs allowed to set `X-Forwarded-For`                                           |
+| `CORS_ALLOWED_ORIGINS`                    | no              | Browser origins allowed to call the API, comma-separated (default `*`). Empty turns CORS off           |
+| `MAX_PAGE_SIZE`                           | no              | Largest `size` for the paginated lists (default `100`); bigger values return `400`                    |
+| `MAX_FILE_SIZE`                           | `1MB` | Maximum size of each uploaded file                                                                    |
+| `MAX_REQUEST_SIZE`                        | `1MB` | Maximum size of a whole upload request (file + thumbnail + metadata)                                  |
 **Other defaults**
 
-- Uploads are limited to **1 MB per request** (`spring.servlet.multipart.max-*` in `application.properties`). Raise it in your `docker-compose.yml` if your content is larger.
+- Uploads are limited to **1 MB per request** by default. Raise `MAX_FILE_SIZE` and `MAX_REQUEST_SIZE` if your content is larger.
 - Security and SQL debug logging are **off** by default. To turn them on while developing, set `LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY=DEBUG` and/or `SPRING_JPA_SHOW_SQL=true`.
 - **Running behind a reverse proxy** (nginx, Render, etc): the client IP used for rate limits and download records comes from `X-Forwarded-For`, but only when the request arrives from a trusted proxy. If your proxy connects from a public IP, set `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES`.
 - The schema is managed by Hibernate (`ddl-auto=update`), so tables are created on first start.
