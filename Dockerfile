@@ -1,6 +1,7 @@
 # Build
 
-FROM maven:3.9-eclipse-temurin-17 AS builder
+# The jar is the same on every CPU, so always build it on the native platform
+FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-17 AS builder
 WORKDIR /app
 
 COPY .mvn/ .mvn

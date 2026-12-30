@@ -65,8 +65,8 @@ See [Host with Google Cloud Storage](./third-party-setup/host-storage.md) to cre
 | `CORS_ALLOWED_ORIGINS` | `*` | Which websites can call the API from a browser. See [CORS](#cors-for-webgl-and-browser-clients) |
 | `MAX_PAGE_SIZE` | `100` | Largest `size` a client can ask for in the content, user and rating lists. Bigger values return `400`. See [Pagination](../documentation/api-basics.md#pagination) |
 | `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES` | private IP ranges | Which reverse proxies are trusted to tell the real client IP. See [Running behind a reverse proxy](#running-behind-a-reverse-proxy) |
-| `SPRING_SERVLET_MULTIPART_MAXFILESIZE` | `1MB` | Maximum size of each uploaded file |
-| `SPRING_SERVLET_MULTIPART_MAXREQUESTSIZE` | `1MB` | Maximum size of a whole upload request (file + thumbnail + metadata) |
+| `MAX_FILE_SIZE` | `1MB` | Maximum size of each uploaded file |
+| `MAX_REQUEST_SIZE` | `1MB` | Maximum size of a whole upload request (file + thumbnail + metadata) |
 
 If you turn guests off with `GUEST_ENABLED=false`, no new guest tokens are given, but the guest tokens that already exist keep working until they expire (up to 24 hours).
 
@@ -79,8 +79,8 @@ By default, an upload can be at most **1 MB in total**, counting the file, the t
 If your content is bigger (levels, mods, skins with textures...), raise both limits. For example, to allow 50 MB:
 
 ```
-SPRING_SERVLET_MULTIPART_MAXFILESIZE=50MB
-SPRING_SERVLET_MULTIPART_MAXREQUESTSIZE=50MB
+MAX_FILE_SIZE=50MB
+MAX_REQUEST_SIZE=50MB
 ```
 
 If you use a reverse proxy, it may have its own limit too (nginx allows 1 MB by default, with `client_max_body_size`).
