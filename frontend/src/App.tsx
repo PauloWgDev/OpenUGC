@@ -1,0 +1,13 @@
+import './App.css'
+
+function App() {
+  return (
+    <>
+    <h1 className="text-3xl font-bold">
+      Hello world! This will be the official OpenUGC Dashboard!
+    </h1>
+    </>
+  )
+}
+
+export default App
